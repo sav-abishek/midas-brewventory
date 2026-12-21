@@ -18,6 +18,7 @@ Before a plant buys more stock, could another plant supply what it needs? MIDAS 
 
 - Node.js 24.21.0
 - pnpm 10.17.1. If you have Node and need pnpm, run `npm install --global pnpm@10.17.1`.
+- For a Git clone, use a client with SHA-256 repository support. You can also choose **Code → Download ZIP** on GitHub.
 
 ### Installation
 
@@ -26,6 +27,8 @@ git clone https://github.com/sav-abishek/midas-brewventory.git
 cd midas-brewventory
 pnpm install --frozen-lockfile
 ```
+
+If you downloaded the ZIP, extract it, open a terminal in the folder containing `package.json`, and run `pnpm install --frozen-lockfile`.
 
 ### Running the Application
 
@@ -82,7 +85,10 @@ Changing the quantity or cost requires fresh review. The app counts each eligibl
 - [Website walkthrough](docs/walkthrough.md) — follow the motor case from stock history to the checked result.
 - [Earlier inventory explorer](docs/earlier-site.md) — see the first site's screens and where its review process ended.
 - [Scenario manifest](public/scenario-manifest.json) — inspect the source, units and coverage of the demo data.
-- [Third-party notices](THIRD_PARTY_NOTICES.md) — attribution for the adapted scenario selector.
+
+## Reuse
+
+This repository is a public portfolio. The respective rights holders reserve all rights in the original project material. The adapted scenario selector carries its own license. [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Troubleshooting
 
