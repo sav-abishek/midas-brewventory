@@ -1,31 +1,33 @@
-# Walk through the inventory demo
+# One purchase decision in four screens
 
-Start with **Europe** and follow one purchase request for 20 drive motors. You can do the same walkthrough after [starting the app locally](../README.md#running-the-application).
+Harbor Plant has an approved request for 20 drive motors. Cedar Plant has matching motors on hand. These four screens follow the buyer’s question from a stock signal to a checked result. Every plant, quantity and price in the example is fictional.
 
-## 1. Find a stock signal
+![The four screens connect a stock signal, an opportunity, a material comparison and a simulated review.](images/inventory-journey.png)
 
-**Overview** opens with all four inventory families. The chart shows how stock levels have moved relative to an illustrative range. A high point gives a planner a reason to look closer. Select **Spare parts** to narrow the next screen to the family that includes the drive motors.
+## 1. Overview · Where should the planner look?
 
-![The Europe overview with All categories selected and a stock-history chart below.](images/overview.png)
+**Overview** shows how stock compares with an illustrative range over time. An unusual increase gives the planner a reason to look at spare parts. The chart alone cannot say which motors are available or who needs them.
 
-## 2. Find a purchase that could change
+![The Europe overview with all categories selected and a stock-history chart below.](images/overview.png)
 
-Open **Opportunities**. Choose **Request approved** and **Move Stock**. This narrows the list to proposed transfers where the purchase request has already been approved. Open **Drive motor, 15 kW**.
+## 2. Opportunities · Which purchase could change?
 
-![With Request approved and Move Stock selected, one spare-parts case remains with $113,500 in estimated savings.](images/opportunities.png)
+The combination of **Request approved** and **Move Stock** narrows the spare-parts list to one candidate. Harbor needs 20 drive motors. The next question is whether Cedar can release the right motors in time.
 
-## 3. Check how many motors can move
+![The purchasing stage and action filters narrow the list to one spare-parts case.](images/opportunities.png)
 
-Cedar has 32 motors on hand and needs to keep 12 for maintenance. The remaining 20 match Harbor’s requirement, including voltage, shaft and rating. Compare the $120,000 purchase with $6,500 in transfer and handling costs. Select **Prepare review** to pass those quantities and costs to the three reviewers.
+## 3. Material details · How many can Cedar spare?
 
-![The material detail shows Cedar as the source, Harbor as the receiver, and the gross purchase cost, handling cost and net estimate.](images/material.png)
+Cedar has 32 motors and needs 12 for maintenance. The remaining 20 match Harbor’s voltage, shaft and power requirements. Buying 20 new motors would cost $120,000. The estimated transfer and handling cost is $6,500, leaving **$113,500 in estimated purchase cost avoided**. The case shows each input so a reviewer can challenge it.
 
-## 4. Review the proposal and check the result
+![Cedar and Harbor appear alongside the proposed quantity, unit price, transfer cost and net estimate.](images/material.png)
 
-Use **Approve** for each demo role. The technical reviewer checks the match, the stock owner confirms availability and the buyer reviews the order reduction. Choose **Confirm action**, then **Check result**. The outcome shows whether the simulated quantities match the proposal. The $113,500 remains an estimate.
+## 4. Review · Did the result match the decision?
 
-![The checked outcome for the motor case shows its quantity, estimated value and matched result.](images/outcome.png)
+The technical reviewer checks the fit. The stock owner checks that Cedar can spare the motors. The buyer checks the purchase reduction. The demo records all three decisions against the same version of the proposal, then compares the simulated result with that version.
 
-To try a different outcome, open the motor again and change the quantity or transfer cost. The app asks for fresh decisions on the revised proposal. To try another type of stock, return to **Overview** and choose raw materials, packaging or finished goods.
+![All three reviewers have accepted the proposal. The outcome shows 20 motors, a matched result and an estimated net amount.](images/outcome.png)
 
-[Back to the project](../README.md)
+Changing the quantity or cost reopens the review. Repeating the same approved action reuses its receipt so one transfer cannot be counted twice.
+
+[How the specialist agents would investigate this case](agent-design.md) · [Back to the project](../README.md)

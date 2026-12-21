@@ -1,97 +1,48 @@
 # Hackathon 2026 | MIDAS + Brewventory
 
-Before a plant buys more stock, could another plant supply what it needs? MIDAS + Brewventory lets you find spare inventory, compare the cost of moving it with the cost of buying it, and follow the decision through review. This hackathon demo uses fictional plants, prices and inventory in Europe and South Africa.
+**Before a plant buys a part, can another plant spare one that fits?** A buyer sees a purchase request. A stock owner at another plant knows what is sitting on the shelf and what must stay for maintenance. The hackathon project brought those two views together so both people could review the same proposal.
 
-## Preview
+**Brewventory** asks which plant has usable stock to spare. **MIDAS** keeps the evidence, cost estimate, reviewers’ decisions and eventual result together so the buyer can trace what happened.
 
-![Website preview showing the inventory categories and stock history in the Europe demo.](docs/images/overview.png)
+The team designed an eight-role agent workflow to investigate these questions. The demo in this repository illustrates the business decision with fictional inventory, scripted explanations and a simulated transfer.
 
-![The inventory planning journey, from finding spare stock to reviewing an action and checking its result.](docs/images/inventory-journey.png)
+[Meet the eight agents](docs/agent-design.md) · [Follow the case in four screenshots](docs/walkthrough.md)
 
-![Worked example showing how 20 available motors could cover an order and avoid an estimated $113,500 in purchase costs after handling.](docs/images/motor-decision.png)
+## How the agents work together
 
-[Take the four-screen website tour](docs/walkthrough.md) · [See how the earlier site worked](docs/earlier-site.md)
+Consider a buyer asking whether an approved purchase request can still be reduced. In the proposed design, application code picks the investigation steps and gives each specialist the same version of the case.
 
-## Setup Instructions
+![Proposed purchase investigation. Code scopes the case, purchasing and stock matching investigate in parallel, and a possible transfer goes through evidence checks, independent review and human decision.](docs/images/agent-orchestration.png)
 
-### Prerequisites
+1. **Can the order change, and is there usable stock?** The Purchasing Action Analyst checks the stage of the order. At the same time, the Stock Match & Reuse Analyst checks the proposed part, where it is held and how much the source plant needs to keep.
+2. **Would a transfer work?** A matching candidate brings in the Transfer Planner to check the route, timing and quoted cost. The Policy & Evidence Analyst identifies conditions that still need a person’s judgment. Calculation code supplies the eligible quantity and cost estimate.
+3. **Can a reviewer trace the recommendation?** The Investigation Lead assembles a brief from the findings. The Independent Model & Value Reviewer checks the claims against the same evidence and calculations. An unsupported claim can go back for correction. An unresolved gap stays visible to the reader.
 
-- Node.js 24.21.0
-- pnpm 10.17.1. If you have Node and need pnpm, run `npm install --global pnpm@10.17.1`.
-- For a Git clone, use a client with SHA-256 repository support. You can also choose **Code → Download ZIP** on GitHub.
+Other questions take different routes. A planner investigating a stock spike may need the Inventory & Financial Context Analyst. An aging item goes through a search for another use before the Recovery Analyst considers return, sale or recycling. [Read the role and handoff guide](docs/agent-design.md)
 
-### Installation
+## The logic behind one transfer
 
-```bash
-git clone https://github.com/sav-abishek/midas-brewventory.git
-cd midas-brewventory
-pnpm install --frozen-lockfile
-```
+Harbor Plant needs **20 drive motors**. Cedar Plant has **32**. Twelve are reserved for maintenance, so **20** are available. The fictional case records a match on voltage, shaft and power rating. That gives the buyer a specific alternative to price.
 
-If you downloaded the ZIP, extract it, open a terminal in the folder containing `package.json`, and run `pnpm install --frozen-lockfile`.
+![A motor, transfer truck and review checklist illustrate the worked example. Twenty motors at $6,000 each, less $6,500 to move them, gives $113,500 in estimated purchase cost avoided.](docs/images/motor-decision.png)
 
-### Running the Application
-
-```bash
-pnpm dev
-```
-
-Open [localhost on port 3000](http://localhost:3000). Choose **Start 3-minute demo** to follow the Europe spare-parts case. To explore on your own, select a region and inventory family on **Overview**, then open **Opportunities** or **Materials**. The sample data is included and the demo runs without an account or API key.
-
-To run the production build locally, use `pnpm build` followed by `pnpm start`.
-
-### Running Tests
-
-```bash
-pnpm test
-pnpm lint
-pnpm typecheck
-```
-
-The tests cover inventory quantities, cost estimates, changes to a proposal, and what happens when a reviewer approves or sends it back.
-
-## How the Inventory Decision Works
-
-Harbor Plant needs **20 drive motors**. Cedar Plant has **32 matching motors** and must keep **12** for maintenance. That leaves exactly enough to cover Harbor’s order.
-
-| Step | Motor case |
+| Decision | What happens in the demo |
 | --- | --- |
-| Check the stock | 32 on hand − 12 reserved = **20 available** |
-| Compare the options | Buying 20 at $6,000 each would cost **$120,000**. Moving them costs **$6,500**, including handling. |
-| Estimate the difference | $120,000 − $6,500 = **$113,500 in estimated purchase cost avoided** |
-| Review and check | The technical reviewer, stock owner and buyer review the same proposal. The demo then compares the expected quantities with the simulated result. |
+| Compare the costs | Buying 20 motors at $6,000 each would cost $120,000. Moving them costs $6,500, including handling. The estimated purchase cost avoided is **$113,500**. |
+| Review this proposal | The visitor plays the technical reviewer, stock owner and buyer in turn. Their decisions apply to the quantity and cost they saw. |
+| Change an assumption | If only 10 motors move and the transfer still costs $6,500, the estimate falls to **$53,500**. The revised proposal needs fresh decisions. A missing cost quote leaves the net estimate open. |
+| Check the outcome | For the approved 20-motor example, the simulated receipt shows the purchase falling from 20 to zero and the transfer rising from zero to 20. The app checks those quantities against the approved proposal. The dollar amount remains an estimate. |
 
-Changing the quantity or cost requires fresh review. The app counts each eligible purchase reduction once. If a cost quote is missing, the net estimate stays open. The explanations are scripted, the approvals and transfers are simulated, and each dollar figure is an estimate.
+Moving a motor between plants changes where it sits. The estimated saving comes from reducing a specific planned purchase. The totals count each eligible purchase reduction once and track stock value and recovery proceeds separately. [How the demo counts opportunities](src/lib/opportunity-metrics.ts)
 
-## Project Structure
+## What the website shows
 
-```text
-├── docs/                            # Illustrated guides and website screenshots
-├── public/scenario-manifest.json     # What the fictional dataset contains
-├── src/
-│   ├── app/                         # Website pages and routes
-│   ├── components/                  # Navigation, controls and shared layout
-│   ├── features/                    # Inventory screens and review steps
-│   └── lib/
-│       ├── data.ts                  # Sample records and cost calculations
-│       ├── opportunity-metrics.ts   # Totals for each type of opportunity
-│       ├── intervention-simulation.ts   # The 90-day stock projection
-│       └── workflow.ts              # Review decisions and simulated results
-└── test/unit/                       # Data, calculation and workflow tests
-```
+The overview covers raw materials, packaging, spare parts and finished goods across two fictional regional portfolios. A stock trend tells a planner where to look. The material screen supplies the item, receiving need and costs that make a decision possible.
 
-## Documentation
+![Inventory overview showing the four material families and how stock compares with its expected range.](docs/images/overview.png)
 
-- [Website walkthrough](docs/walkthrough.md) — follow the motor case from stock history to the checked result.
-- [Earlier inventory explorer](docs/earlier-site.md) — see the first site's screens and where its review process ended.
-- [Scenario manifest](public/scenario-manifest.json) — inspect the source, units and coverage of the demo data.
+[Follow the decision through four screens](docs/walkthrough.md) · [See the earlier inventory explorer](docs/earlier-site.md) · [Inspect the fictional data](public/scenario-manifest.json)
 
 ## Reuse
 
 This repository is a public portfolio. The respective rights holders reserve all rights in the original project material. The adapted scenario selector carries its own license. [Third-party notices](THIRD_PARTY_NOTICES.md)
-
-## Troubleshooting
-
-- **The motor is missing from the list.** Select **Europe** and **Spare parts**, clear any plant or search filter, and open **Opportunities**. Choose **Request approved** and **Move Stock**.
-- **The app asks for review again.** Changing the quantity or transfer cost creates a new proposal. Use **Prepare review** and review the revised figures.
-- **You want to replay a finished case.** Choose **Reset this material** on the review page. Other materials keep their progress within the same browser tab.

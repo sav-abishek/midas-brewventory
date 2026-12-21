@@ -13,6 +13,6 @@ The first website helped a buyer answer a question before placing an order. Coul
 | **Materials** | Search for a material directly. Each row pairs the item and plant with the issue, suggested action and readiness for review. |
 | **Material details** | Change a scenario input, inspect the calculation and check its assumptions. When the proposal is ready, **Prepare review** opens a local preview with the proposed action, evidence and questions for the reviewer. |
 
-The first site ended at that review preview. The runnable demo in this portfolio continues through a simulated review, action and result check using fictional inventory.
+The first site ended at that review preview. It assembled scripted findings for the case and recorded which specialist roles were relevant. The later site follows the proposal through simulated reviewer decisions and checks the resulting quantities. [How the agent design connects the two versions](agent-design.md)
 
 [Explore the current demo](../README.md)
