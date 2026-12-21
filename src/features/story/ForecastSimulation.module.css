@@ -1,0 +1,64 @@
+.simulation { padding-top: 28px; margin-top: 8px; border-top: 2px solid var(--ink); }
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.heading h3 { font-size: 23px; letter-spacing: -.025em; }
+.heading p { margin-top: 6px; color: var(--muted); font-size: 11px; }
+.playControls { display: flex; flex-wrap: wrap; gap: 8px; }
+.playControls button { min-height: 44px; padding: 9px 14px; border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 700; }
+.playControls .playButton { background: var(--ink); color: var(--abi-gold); }
+.playControls button:disabled { opacity: .45; cursor: default; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 10px; color: var(--muted); font-size: 11px; }
+.legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: block; width: 24px; height: 0; border-top: 2px solid var(--ink); }
+.legend .simulatedKey { height: 5px; border: 1px solid var(--ink); background: var(--abi-gold); }
+.legend .noActionKey { border-color: var(--chart-red); border-top-style: dashed; opacity: .75; }
+.legend .rangeKey { height: 10px; background: var(--surface-warm); border: 1px dashed var(--muted); }
+.legend .medianKey { border-top-style: dashed; border-top-width: 1px; }
+.chart { display: block; width: 100%; height: 380px; overflow: visible; font-family: inherit; font-variant-numeric: tabular-nums; }
+.axisTitle { fill: var(--ink); font-size: 11px; font-weight: 700; }
+.axisNote { fill: var(--muted); font-size: 10px; }
+.axisText { fill: var(--muted); font-size: 11px; }
+.grid { stroke: var(--line); stroke-width: 1; }
+.rangeBand { fill: var(--abi-gold-deep); opacity: .23; }
+.rangeEdge { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }
+.medianLine { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 10 4 2 4; opacity: .7; }
+.noActionLine { fill: none; stroke: var(--chart-red); stroke-width: 2.3; stroke-dasharray: 7 5; opacity: .65; stroke-linejoin: round; }
+.simulatedOutline { fill: none; stroke: var(--ink); stroke-width: 5.5; stroke-linejoin: round; stroke-linecap: round; }
+.simulatedLine { fill: none; stroke: var(--abi-gold); stroke-width: 3.1; stroke-linejoin: round; stroke-linecap: round; }
+.currentPoint { fill: var(--abi-gold); stroke: var(--ink); stroke-width: 2; }
+.cursor { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 4; opacity: .65; }
+.eventTrack { stroke: var(--line-strong); stroke-width: 1; }
+.eventDot { fill: var(--surface); stroke: var(--ink); stroke-width: 1; }
+.eventReached { fill: var(--abi-gold); }
+.eventNumber { fill: var(--ink); font-size: 9px; font-weight: 700; }
+.slider { display: flex; align-items: center; gap: 16px; min-height: 44px; color: var(--muted); font-size: 11px; }
+.slider input { flex: 1; min-width: 0; height: 44px; margin: 0; padding: 0; border: 0; background: transparent; accent-color: var(--ink); cursor: pointer; }
+.slider > span:last-child { min-width: 65px; text-align: right; font-variant-numeric: tabular-nums; }
+.motionNote { color: var(--muted); font-size: 11px; margin-bottom: 12px; }
+.eventStrip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 12px 0 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.eventStrip li { flex: 1 1 140px; min-width: 0; }
+.eventStrip button { display: grid; grid-template-columns: 20px 1fr; gap: 5px 8px; align-content: start; width: 100%; min-height: 94px; padding: 12px; border: 0; border-radius: 0; background: transparent; color: var(--muted); text-align: left; }
+.eventStrip button > span { display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid var(--ink); border-radius: 50%; color: var(--ink); font-size: 10px; font-weight: 700; }
+.eventStrip strong { font-size: 11px; line-height: 1.4; font-weight: 500; }
+.eventStrip small { grid-column: 2; font-size: 10px; }
+.eventStrip li[data-reached='true'] button > span { background: var(--abi-gold); }
+.eventStrip button[aria-current='step'] { background: var(--surface-warm); color: var(--ink); }
+.eventStrip button[aria-current='step'] strong { font-weight: 700; }
+.eventDetail { min-height: 72px; padding: 16px 0 12px; }
+.eventDetail > strong { font-size: 14px; }
+.eventDetail > p { margin-top: 5px; max-width: 85ch; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.comparison { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 0 0 20px; padding: 16px 20px; background: var(--surface-warm); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); font-variant-numeric: tabular-nums; }
+.comparison dt { margin-bottom: 4px; color: var(--muted); font-size: 11px; }
+.comparison dd { font-size: 21px; line-height: 1.3; font-weight: 700; }
+.evidence { border-top: 1px solid var(--line); }
+.evidence summary { width: fit-content; min-height: 44px; padding: 12px 0; font-size: 12px; font-weight: 700; cursor: pointer; }
+.evidence > p { max-width: 95ch; margin-bottom: 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.tableScroll { overflow: auto; max-width: 100%; margin: 16px 0; }
+.tableScroll table { font-size: 12px; font-variant-numeric: tabular-nums; }
+.tableScroll th, .tableScroll td { padding: 10px 12px; white-space: nowrap; text-align: right; }
+.tableScroll th:first-child { text-align: left; }
+.tableScroll caption { font-size: 12px; }
+@media (hover: hover) and (pointer: fine) { .playControls button:not(:disabled):hover { background: var(--abi-gold); color: var(--ink); } .eventStrip button:hover { background: var(--surface-warm); color: var(--ink); } }
+@media (max-width: 900px) { .eventStrip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .heading h3 { font-size: 21px; } .comparison { gap: 16px; padding: 16px; } .comparison dd { font-size: 18px; } .eventStrip li { flex-basis: 50%; } .eventStrip button { min-height: 88px; } .slider { gap: 10px; } .axisNote { font-size: 9px; } }
+@media (prefers-reduced-motion: reduce) { .simulation *, .simulation *::before, .simulation *::after { animation: none; transition: none; } }
+@media (forced-colors: active) { .chart path, .chart line, .chart rect, .chart circle { forced-color-adjust: none; } .playControls button { border-color: ButtonText; } .slider input { accent-color: Highlight; } }

@@ -1,0 +1,49 @@
+.root { min-width: 0; margin: auto 16px 20px; padding-top: 18px; color: var(--shell-text); }
+.panel { border: 1px solid var(--shell-line); border-radius: var(--radius-lg); padding: 12px; background: var(--abi-black); }
+.heading { display: grid; gap: 4px; }
+.heading h2 { color: var(--abi-gold); font-size: 16px; line-height: 1.2; letter-spacing: -.02em; }
+.heading p { color: var(--shell-muted); font-size: 10px; line-height: 1.4; }
+.scope { margin-top: 8px; color: var(--shell-muted); font-size: 10px; overflow-wrap: anywhere; }
+.log { max-height: 240px; overflow-y: auto; overscroll-behavior: contain; margin: 12px 0; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.welcome { color: var(--shell-muted); font-size: 11px; }
+.question { padding: 8px; border-radius: var(--radius-sm); background: var(--shell-hover); }
+.question strong { color: var(--abi-gold); font-size: 10px; }
+.question p { margin-top: 3px; white-space: pre-wrap; }
+.answer { padding: 12px 0; border-bottom: 1px solid var(--shell-line); }
+.answer:last-child { border-bottom: 0; }
+.answer h3 { color: var(--abi-white); font-size: 12px; line-height: 1.4; margin-bottom: 6px; }
+.answer p, .answer li { color: var(--shell-text); }
+.answer ul { display: grid; gap: 6px; margin: 8px 0; padding-left: 16px; }
+.materialLink { display: flex; align-items: center; min-height: 44px; padding: 6px 0; color: var(--abi-gold-light); font-size: 11px; text-underline-offset: 3px; }
+.sources summary { min-height: 44px; padding: 12px 0; cursor: pointer; color: var(--shell-muted); font-size: 10px; }
+.sources li { font-size: 10px; }
+.starters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+.starters button { min-width: 0; min-height: 44px; padding: 7px 6px; border: 1px solid var(--shell-line); border-radius: var(--radius-sm); background: var(--shell-hover); color: var(--shell-text); text-align: left; font-size: 11px; line-height: 1.3; }
+.starters button:last-child { grid-column: 1 / -1; }
+.starters button:hover, .clear:hover { border-color: var(--abi-gold); }
+.form { display: grid; gap: 6px; }
+.form label { color: var(--shell-text); font-size: 11px; }
+.form textarea { width: 100%; min-height: 52px; max-height: 140px; resize: vertical; padding: 8px; border: 1px solid var(--shell-muted); border-radius: var(--radius-sm); background: var(--shell-hover); color: var(--abi-white); caret-color: var(--abi-gold); font-size: 12px; line-height: 1.4; }
+.form textarea::placeholder { color: var(--shell-muted); opacity: 1; }
+.actions { display: flex; gap: 8px; margin-top: 2px; }
+.actions button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--abi-gold); border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; }
+.send { flex: 1; background: var(--abi-gold); color: var(--abi-black); }
+.send:hover:not(:disabled) { background: var(--abi-gold-light); }
+.send:disabled { opacity: .5; }
+.clear { background: transparent; color: var(--shell-text); border-color: var(--shell-line) !important; }
+.error { color: var(--abi-gold-light); font-size: 11px; }
+.root :is(button, a, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--abi-gold-light); outline-offset: 3px; }
+.mobileToggle { display: none; }
+@media (max-width: 1100px) {
+  .root { flex-basis: 100%; order: 4; margin: 0 0 16px; padding-top: 4px; }
+  .mobileToggle { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border: 1px solid var(--abi-gold); border-radius: var(--radius-sm); color: var(--abi-gold); background: transparent; font-size: 12px; font-weight: 700; }
+  .panel { display: none; margin-top: 10px; max-width: 480px; }
+  .root[data-open='true'] .panel { display: block; }
+  .starters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .starters button:last-child { grid-column: auto; }
+}
+@media (forced-colors: active) {
+  .panel, .question, .form textarea, .starters button, .actions button, .mobileToggle { background: Canvas; color: CanvasText; border-color: CanvasText; }
+  .heading h2, .heading p, .scope, .welcome, .answer h3, .answer p, .answer li, .materialLink { color: CanvasText; }
+  .root :is(button, a, textarea, summary, [tabindex]):focus-visible { outline-color: Highlight; }
+}

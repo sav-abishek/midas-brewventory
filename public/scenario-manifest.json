@@ -1,0 +1,2432 @@
+{
+  "schemaVersion": 2,
+  "snapshotId": "STUDIO-DEMO-2026-09-24-002",
+  "title": "Inventory action studio demonstration dataset",
+  "classification": "SYNTHETIC",
+  "currency": "USD",
+  "moneyUnit": "Integer cents",
+  "priceUnit": 1,
+  "asOfDate": "2026-09-24",
+  "owner": "MIDAS + Brewventory project contributors",
+  "authorization": "The public demo uses fictional plants, inventory records and review questions.",
+  "source": {
+    "type": "Hand-authored demonstration fixtures",
+    "path": "src/lib/data.ts",
+    "corporateDerived": false,
+    "realRecordsUsed": 0
+  },
+  "purpose": "Show how a team can use spare stock to meet a need and compare a proposed action with a planned purchase.",
+  "reviewQuestions": {
+    "source": "src/lib/policy-insights.ts",
+    "classification": "SYNTHETIC",
+    "description": "Sample questions written for the demo. The selected material and proposed action determine which questions appear."
+  },
+  "scope": {
+    "zones": [
+      "EU",
+      "SA"
+    ],
+    "categories": [
+      "raw",
+      "packaging",
+      "spares",
+      "finished"
+    ],
+    "historyDays": 90,
+    "forecastDays": 90,
+    "caseGrain": "Distinct material action; eligible purchase cases each bind one economic purchase event",
+    "stockHistoryMonths": 12,
+    "historyMeaning": "The retained scenario-series contract has 90 historical days. The active Overview uses a separate reconciled 12-month stock history."
+  },
+  "modes": {
+    "data": "SYNTHETIC DEMO DATA",
+    "results": "PRECOMPUTED DEMO RESULTS",
+    "workflow": "LOCAL SIMULATION",
+    "systemAction": "No SAP transaction created",
+    "valueStage": "ESTIMATED only; Finance validation and capture unavailable",
+    "disclosure": "The About panel and this manifest describe the sample data and local simulation."
+  },
+  "allowedFields": [
+    "id",
+    "code",
+    "name",
+    "category",
+    "plant",
+    "sourcePlant",
+    "action",
+    "stage",
+    "unit",
+    "stockQuantity",
+    "requiredQuantity",
+    "proposedQuantity",
+    "unitPriceCents",
+    "costsCents",
+    "bookValueCents",
+    "ageDays",
+    "coverDays",
+    "readiness",
+    "avoidsPurchase",
+    "issue",
+    "recommendation",
+    "evidence",
+    "blockers",
+    "protectedQuantity",
+    "procurementException",
+    "formatCompatibility",
+    "remainingLifeDays"
+  ],
+  "counts": {
+    "zones": 2,
+    "categories": 4,
+    "materials": 30,
+    "materialsPerZone": {
+      "EU": 15,
+      "SA": 15
+    },
+    "linkedPurchaseCases": 14,
+    "blockedCases": 2,
+    "realRecords": 0
+  },
+  "hashes": [
+    {
+      "path": "src/lib/data.ts",
+      "algorithm": "SHA-256",
+      "sha256": "6c57489c44ee06050b7135b8e63fdf5e1c2d5c0442ab451b1356d3315a0e854c"
+    },
+    {
+      "path": "src/lib/inventory-history.ts",
+      "algorithm": "SHA-256",
+      "sha256": "1824f9e45e271e87914e081e66f07d90e4e8e4bf78467f891cc1947f10742d61"
+    },
+    {
+      "path": "src/lib/intervention-simulation.ts",
+      "algorithm": "SHA-256",
+      "sha256": "0963c4d1c0d0da772b91ba6402d4b0e3f8abbff78f8dd00ec4335b41fdec71af"
+    }
+  ],
+  "zoneBaselines": [
+    {
+      "zone": "EU",
+      "baselineId": "EU-DEMO-BASELINE-001",
+      "plants": [
+        "Cedar Plant",
+        "Harbor Plant",
+        "Linden Plant"
+      ],
+      "categories": [
+        {
+          "key": "raw",
+          "name": "Raw materials",
+          "stockCents": 720000000,
+          "normalReceiptsCents": 120000000,
+          "riskReceiptsCents": 240000000,
+          "consumptionCents": 120000000
+        },
+        {
+          "key": "packaging",
+          "name": "Packaging",
+          "stockCents": 560000000,
+          "normalReceiptsCents": 140000000,
+          "riskReceiptsCents": 280000000,
+          "consumptionCents": 140000000
+        },
+        {
+          "key": "spares",
+          "name": "Spare parts",
+          "stockCents": 840000000,
+          "normalReceiptsCents": 100000000,
+          "riskReceiptsCents": 200000000,
+          "consumptionCents": 100000000
+        },
+        {
+          "key": "finished",
+          "name": "Finished goods",
+          "stockCents": 360000000,
+          "normalReceiptsCents": 60000000,
+          "riskReceiptsCents": 120000000,
+          "consumptionCents": 60000000
+        }
+      ],
+      "normal": {
+        "openingCents": 2480000000,
+        "receiptsCents": 420000000,
+        "consumptionCents": 420000000,
+        "closingCents": 2480000000,
+        "avoidedReceiptsCents": 0,
+        "series": [
+          {
+            "day": -90,
+            "historicalCents": 2480000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -81,
+            "historicalCents": 2438000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -80,
+            "historicalCents": 2573333334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -61,
+            "historicalCents": 2484666667,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -51,
+            "historicalCents": 2438000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -50,
+            "historicalCents": 2573333334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -31,
+            "historicalCents": 2484666668,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -21,
+            "historicalCents": 2438000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -20,
+            "historicalCents": 2573333336,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -1,
+            "historicalCents": 2484666669,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": 0,
+            "historicalCents": 2480000000,
+            "baselineCents": 2480000000,
+            "proposedCents": 2480000000
+          },
+          {
+            "day": 9,
+            "historicalCents": null,
+            "baselineCents": 2438000000,
+            "proposedCents": 2438000000
+          },
+          {
+            "day": 10,
+            "historicalCents": null,
+            "baselineCents": 2573333334,
+            "proposedCents": 2573333334
+          },
+          {
+            "day": 29,
+            "historicalCents": null,
+            "baselineCents": 2484666667,
+            "proposedCents": 2484666667
+          },
+          {
+            "day": 30,
+            "historicalCents": null,
+            "baselineCents": 2480000000,
+            "proposedCents": 2480000000
+          },
+          {
+            "day": 39,
+            "historicalCents": null,
+            "baselineCents": 2438000000,
+            "proposedCents": 2438000000
+          },
+          {
+            "day": 40,
+            "historicalCents": null,
+            "baselineCents": 2573333334,
+            "proposedCents": 2573333334
+          },
+          {
+            "day": 59,
+            "historicalCents": null,
+            "baselineCents": 2484666668,
+            "proposedCents": 2484666668
+          },
+          {
+            "day": 60,
+            "historicalCents": null,
+            "baselineCents": 2480000000,
+            "proposedCents": 2480000000
+          },
+          {
+            "day": 69,
+            "historicalCents": null,
+            "baselineCents": 2438000000,
+            "proposedCents": 2438000000
+          },
+          {
+            "day": 70,
+            "historicalCents": null,
+            "baselineCents": 2573333336,
+            "proposedCents": 2573333336
+          },
+          {
+            "day": 89,
+            "historicalCents": null,
+            "baselineCents": 2484666669,
+            "proposedCents": 2484666669
+          },
+          {
+            "day": 90,
+            "historicalCents": null,
+            "baselineCents": 2480000000,
+            "proposedCents": 2480000000
+          }
+        ],
+        "ageBuckets": [
+          {
+            "label": "0–90 days",
+            "valueCents": 860000000,
+            "review": false
+          },
+          {
+            "label": "91–180 days",
+            "valueCents": 510000000,
+            "review": false
+          },
+          {
+            "label": "181–365 days",
+            "valueCents": 420000000,
+            "review": false
+          },
+          {
+            "label": "366–1,095 days",
+            "valueCents": 360000000,
+            "review": true
+          },
+          {
+            "label": "1,096–1,825 days",
+            "valueCents": 175000000,
+            "review": true
+          },
+          {
+            "label": "Over 1,825 days",
+            "valueCents": 85000000,
+            "review": true
+          },
+          {
+            "label": "Age unknown",
+            "valueCents": 70000000,
+            "review": true
+          }
+        ]
+      },
+      "risk": {
+        "openingCents": 2480000000,
+        "receiptsCents": 840000000,
+        "consumptionCents": 420000000,
+        "closingCents": 2900000000,
+        "avoidedReceiptsCents": 0,
+        "series": [
+          {
+            "day": -90,
+            "historicalCents": 2480000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -81,
+            "historicalCents": 2438000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -80,
+            "historicalCents": 2573333334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -61,
+            "historicalCents": 2484666667,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -51,
+            "historicalCents": 2438000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -50,
+            "historicalCents": 2573333334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -31,
+            "historicalCents": 2484666668,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -21,
+            "historicalCents": 2438000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -20,
+            "historicalCents": 2573333336,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -1,
+            "historicalCents": 2484666669,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": 0,
+            "historicalCents": 2480000000,
+            "baselineCents": 2480000000,
+            "proposedCents": 2480000000
+          },
+          {
+            "day": 9,
+            "historicalCents": null,
+            "baselineCents": 2438000000,
+            "proposedCents": 2438000000
+          },
+          {
+            "day": 10,
+            "historicalCents": null,
+            "baselineCents": 2713333334,
+            "proposedCents": 2713333334
+          },
+          {
+            "day": 29,
+            "historicalCents": null,
+            "baselineCents": 2624666667,
+            "proposedCents": 2624666667
+          },
+          {
+            "day": 30,
+            "historicalCents": null,
+            "baselineCents": 2620000000,
+            "proposedCents": 2620000000
+          },
+          {
+            "day": 39,
+            "historicalCents": null,
+            "baselineCents": 2578000000,
+            "proposedCents": 2578000000
+          },
+          {
+            "day": 40,
+            "historicalCents": null,
+            "baselineCents": 2853333334,
+            "proposedCents": 2853333334
+          },
+          {
+            "day": 59,
+            "historicalCents": null,
+            "baselineCents": 2764666668,
+            "proposedCents": 2764666668
+          },
+          {
+            "day": 60,
+            "historicalCents": null,
+            "baselineCents": 2760000000,
+            "proposedCents": 2760000000
+          },
+          {
+            "day": 69,
+            "historicalCents": null,
+            "baselineCents": 2718000000,
+            "proposedCents": 2718000000
+          },
+          {
+            "day": 70,
+            "historicalCents": null,
+            "baselineCents": 2993333336,
+            "proposedCents": 2993333336
+          },
+          {
+            "day": 89,
+            "historicalCents": null,
+            "baselineCents": 2904666669,
+            "proposedCents": 2904666669
+          },
+          {
+            "day": 90,
+            "historicalCents": null,
+            "baselineCents": 2900000000,
+            "proposedCents": 2900000000
+          }
+        ],
+        "ageBuckets": [
+          {
+            "label": "0–90 days",
+            "valueCents": 860000000,
+            "review": false
+          },
+          {
+            "label": "91–180 days",
+            "valueCents": 510000000,
+            "review": false
+          },
+          {
+            "label": "181–365 days",
+            "valueCents": 420000000,
+            "review": false
+          },
+          {
+            "label": "366–1,095 days",
+            "valueCents": 360000000,
+            "review": true
+          },
+          {
+            "label": "1,096–1,825 days",
+            "valueCents": 175000000,
+            "review": true
+          },
+          {
+            "label": "Over 1,825 days",
+            "valueCents": 85000000,
+            "review": true
+          },
+          {
+            "label": "Age unknown",
+            "valueCents": 70000000,
+            "review": true
+          }
+        ]
+      },
+      "action": {
+        "openingCents": 2480000000,
+        "receiptsCents": 840000000,
+        "consumptionCents": 420000000,
+        "closingCents": 2660000000,
+        "avoidedReceiptsCents": 240000000,
+        "series": [
+          {
+            "day": -90,
+            "historicalCents": 2480000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -81,
+            "historicalCents": 2438000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -80,
+            "historicalCents": 2573333334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -61,
+            "historicalCents": 2484666667,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -51,
+            "historicalCents": 2438000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -50,
+            "historicalCents": 2573333334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -31,
+            "historicalCents": 2484666668,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -21,
+            "historicalCents": 2438000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -20,
+            "historicalCents": 2573333336,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -1,
+            "historicalCents": 2484666669,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": 0,
+            "historicalCents": 2480000000,
+            "baselineCents": 2480000000,
+            "proposedCents": 2480000000
+          },
+          {
+            "day": 9,
+            "historicalCents": null,
+            "baselineCents": 2438000000,
+            "proposedCents": 2438000000
+          },
+          {
+            "day": 10,
+            "historicalCents": null,
+            "baselineCents": 2713333334,
+            "proposedCents": 2633333335
+          },
+          {
+            "day": 29,
+            "historicalCents": null,
+            "baselineCents": 2624666667,
+            "proposedCents": 2544666668
+          },
+          {
+            "day": 30,
+            "historicalCents": null,
+            "baselineCents": 2620000000,
+            "proposedCents": 2540000001
+          },
+          {
+            "day": 39,
+            "historicalCents": null,
+            "baselineCents": 2578000000,
+            "proposedCents": 2498000001
+          },
+          {
+            "day": 40,
+            "historicalCents": null,
+            "baselineCents": 2853333334,
+            "proposedCents": 2693333335
+          },
+          {
+            "day": 59,
+            "historicalCents": null,
+            "baselineCents": 2764666668,
+            "proposedCents": 2604666669
+          },
+          {
+            "day": 60,
+            "historicalCents": null,
+            "baselineCents": 2760000000,
+            "proposedCents": 2600000001
+          },
+          {
+            "day": 69,
+            "historicalCents": null,
+            "baselineCents": 2718000000,
+            "proposedCents": 2558000001
+          },
+          {
+            "day": 70,
+            "historicalCents": null,
+            "baselineCents": 2993333336,
+            "proposedCents": 2753333336
+          },
+          {
+            "day": 89,
+            "historicalCents": null,
+            "baselineCents": 2904666669,
+            "proposedCents": 2664666669
+          },
+          {
+            "day": 90,
+            "historicalCents": null,
+            "baselineCents": 2900000000,
+            "proposedCents": 2660000000
+          }
+        ],
+        "ageBuckets": [
+          {
+            "label": "0–90 days",
+            "valueCents": 860000000,
+            "review": false
+          },
+          {
+            "label": "91–180 days",
+            "valueCents": 510000000,
+            "review": false
+          },
+          {
+            "label": "181–365 days",
+            "valueCents": 420000000,
+            "review": false
+          },
+          {
+            "label": "366–1,095 days",
+            "valueCents": 360000000,
+            "review": true
+          },
+          {
+            "label": "1,096–1,825 days",
+            "valueCents": 175000000,
+            "review": true
+          },
+          {
+            "label": "Over 1,825 days",
+            "valueCents": 85000000,
+            "review": true
+          },
+          {
+            "label": "Age unknown",
+            "valueCents": 70000000,
+            "review": true
+          }
+        ]
+      }
+    },
+    {
+      "zone": "SA",
+      "baselineId": "SA-DEMO-BASELINE-001",
+      "plants": [
+        "Fynbos Plant",
+        "Karoo Plant",
+        "Kestrel Plant"
+      ],
+      "categories": [
+        {
+          "key": "raw",
+          "name": "Raw materials",
+          "stockCents": 468000000,
+          "normalReceiptsCents": 78000000,
+          "riskReceiptsCents": 156000000,
+          "consumptionCents": 78000000
+        },
+        {
+          "key": "packaging",
+          "name": "Packaging",
+          "stockCents": 364000000,
+          "normalReceiptsCents": 91000000,
+          "riskReceiptsCents": 182000000,
+          "consumptionCents": 91000000
+        },
+        {
+          "key": "spares",
+          "name": "Spare parts",
+          "stockCents": 546000000,
+          "normalReceiptsCents": 65000000,
+          "riskReceiptsCents": 130000000,
+          "consumptionCents": 65000000
+        },
+        {
+          "key": "finished",
+          "name": "Finished goods",
+          "stockCents": 234000000,
+          "normalReceiptsCents": 39000000,
+          "riskReceiptsCents": 78000000,
+          "consumptionCents": 39000000
+        }
+      ],
+      "normal": {
+        "openingCents": 1612000000,
+        "receiptsCents": 273000000,
+        "consumptionCents": 273000000,
+        "closingCents": 1612000000,
+        "avoidedReceiptsCents": 0,
+        "series": [
+          {
+            "day": -90,
+            "historicalCents": 1612000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -81,
+            "historicalCents": 1584700000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -80,
+            "historicalCents": 1672666667,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -61,
+            "historicalCents": 1615033334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -51,
+            "historicalCents": 1584700000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -50,
+            "historicalCents": 1672666668,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -31,
+            "historicalCents": 1615033334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -21,
+            "historicalCents": 1584700000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -20,
+            "historicalCents": 1672666669,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -1,
+            "historicalCents": 1615033336,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": 0,
+            "historicalCents": 1612000000,
+            "baselineCents": 1612000000,
+            "proposedCents": 1612000000
+          },
+          {
+            "day": 9,
+            "historicalCents": null,
+            "baselineCents": 1584700000,
+            "proposedCents": 1584700000
+          },
+          {
+            "day": 10,
+            "historicalCents": null,
+            "baselineCents": 1672666667,
+            "proposedCents": 1672666667
+          },
+          {
+            "day": 29,
+            "historicalCents": null,
+            "baselineCents": 1615033334,
+            "proposedCents": 1615033334
+          },
+          {
+            "day": 30,
+            "historicalCents": null,
+            "baselineCents": 1612000000,
+            "proposedCents": 1612000000
+          },
+          {
+            "day": 39,
+            "historicalCents": null,
+            "baselineCents": 1584700000,
+            "proposedCents": 1584700000
+          },
+          {
+            "day": 40,
+            "historicalCents": null,
+            "baselineCents": 1672666668,
+            "proposedCents": 1672666668
+          },
+          {
+            "day": 59,
+            "historicalCents": null,
+            "baselineCents": 1615033334,
+            "proposedCents": 1615033334
+          },
+          {
+            "day": 60,
+            "historicalCents": null,
+            "baselineCents": 1612000000,
+            "proposedCents": 1612000000
+          },
+          {
+            "day": 69,
+            "historicalCents": null,
+            "baselineCents": 1584700000,
+            "proposedCents": 1584700000
+          },
+          {
+            "day": 70,
+            "historicalCents": null,
+            "baselineCents": 1672666669,
+            "proposedCents": 1672666669
+          },
+          {
+            "day": 89,
+            "historicalCents": null,
+            "baselineCents": 1615033336,
+            "proposedCents": 1615033336
+          },
+          {
+            "day": 90,
+            "historicalCents": null,
+            "baselineCents": 1612000000,
+            "proposedCents": 1612000000
+          }
+        ],
+        "ageBuckets": [
+          {
+            "label": "0–90 days",
+            "valueCents": 559000000,
+            "review": false
+          },
+          {
+            "label": "91–180 days",
+            "valueCents": 331500000,
+            "review": false
+          },
+          {
+            "label": "181–365 days",
+            "valueCents": 273000000,
+            "review": false
+          },
+          {
+            "label": "366–1,095 days",
+            "valueCents": 234000000,
+            "review": true
+          },
+          {
+            "label": "1,096–1,825 days",
+            "valueCents": 113750000,
+            "review": true
+          },
+          {
+            "label": "Over 1,825 days",
+            "valueCents": 55250000,
+            "review": true
+          },
+          {
+            "label": "Age unknown",
+            "valueCents": 45500000,
+            "review": true
+          }
+        ]
+      },
+      "risk": {
+        "openingCents": 1612000000,
+        "receiptsCents": 546000000,
+        "consumptionCents": 273000000,
+        "closingCents": 1885000000,
+        "avoidedReceiptsCents": 0,
+        "series": [
+          {
+            "day": -90,
+            "historicalCents": 1612000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -81,
+            "historicalCents": 1584700000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -80,
+            "historicalCents": 1672666667,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -61,
+            "historicalCents": 1615033334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -51,
+            "historicalCents": 1584700000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -50,
+            "historicalCents": 1672666668,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -31,
+            "historicalCents": 1615033334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -21,
+            "historicalCents": 1584700000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -20,
+            "historicalCents": 1672666669,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -1,
+            "historicalCents": 1615033336,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": 0,
+            "historicalCents": 1612000000,
+            "baselineCents": 1612000000,
+            "proposedCents": 1612000000
+          },
+          {
+            "day": 9,
+            "historicalCents": null,
+            "baselineCents": 1584700000,
+            "proposedCents": 1584700000
+          },
+          {
+            "day": 10,
+            "historicalCents": null,
+            "baselineCents": 1763666667,
+            "proposedCents": 1763666667
+          },
+          {
+            "day": 29,
+            "historicalCents": null,
+            "baselineCents": 1706033334,
+            "proposedCents": 1706033334
+          },
+          {
+            "day": 30,
+            "historicalCents": null,
+            "baselineCents": 1703000000,
+            "proposedCents": 1703000000
+          },
+          {
+            "day": 39,
+            "historicalCents": null,
+            "baselineCents": 1675700000,
+            "proposedCents": 1675700000
+          },
+          {
+            "day": 40,
+            "historicalCents": null,
+            "baselineCents": 1854666668,
+            "proposedCents": 1854666668
+          },
+          {
+            "day": 59,
+            "historicalCents": null,
+            "baselineCents": 1797033334,
+            "proposedCents": 1797033334
+          },
+          {
+            "day": 60,
+            "historicalCents": null,
+            "baselineCents": 1794000000,
+            "proposedCents": 1794000000
+          },
+          {
+            "day": 69,
+            "historicalCents": null,
+            "baselineCents": 1766700000,
+            "proposedCents": 1766700000
+          },
+          {
+            "day": 70,
+            "historicalCents": null,
+            "baselineCents": 1945666669,
+            "proposedCents": 1945666669
+          },
+          {
+            "day": 89,
+            "historicalCents": null,
+            "baselineCents": 1888033336,
+            "proposedCents": 1888033336
+          },
+          {
+            "day": 90,
+            "historicalCents": null,
+            "baselineCents": 1885000000,
+            "proposedCents": 1885000000
+          }
+        ],
+        "ageBuckets": [
+          {
+            "label": "0–90 days",
+            "valueCents": 559000000,
+            "review": false
+          },
+          {
+            "label": "91–180 days",
+            "valueCents": 331500000,
+            "review": false
+          },
+          {
+            "label": "181–365 days",
+            "valueCents": 273000000,
+            "review": false
+          },
+          {
+            "label": "366–1,095 days",
+            "valueCents": 234000000,
+            "review": true
+          },
+          {
+            "label": "1,096–1,825 days",
+            "valueCents": 113750000,
+            "review": true
+          },
+          {
+            "label": "Over 1,825 days",
+            "valueCents": 55250000,
+            "review": true
+          },
+          {
+            "label": "Age unknown",
+            "valueCents": 45500000,
+            "review": true
+          }
+        ]
+      },
+      "action": {
+        "openingCents": 1612000000,
+        "receiptsCents": 546000000,
+        "consumptionCents": 273000000,
+        "closingCents": 1731400000,
+        "avoidedReceiptsCents": 153600000,
+        "series": [
+          {
+            "day": -90,
+            "historicalCents": 1612000000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -81,
+            "historicalCents": 1584700000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -80,
+            "historicalCents": 1672666667,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -61,
+            "historicalCents": 1615033334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -51,
+            "historicalCents": 1584700000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -50,
+            "historicalCents": 1672666668,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -31,
+            "historicalCents": 1615033334,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -21,
+            "historicalCents": 1584700000,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -20,
+            "historicalCents": 1672666669,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": -1,
+            "historicalCents": 1615033336,
+            "baselineCents": null,
+            "proposedCents": null
+          },
+          {
+            "day": 0,
+            "historicalCents": 1612000000,
+            "baselineCents": 1612000000,
+            "proposedCents": 1612000000
+          },
+          {
+            "day": 9,
+            "historicalCents": null,
+            "baselineCents": 1584700000,
+            "proposedCents": 1584700000
+          },
+          {
+            "day": 10,
+            "historicalCents": null,
+            "baselineCents": 1763666667,
+            "proposedCents": 1712466668
+          },
+          {
+            "day": 29,
+            "historicalCents": null,
+            "baselineCents": 1706033334,
+            "proposedCents": 1654833335
+          },
+          {
+            "day": 30,
+            "historicalCents": null,
+            "baselineCents": 1703000000,
+            "proposedCents": 1651800001
+          },
+          {
+            "day": 39,
+            "historicalCents": null,
+            "baselineCents": 1675700000,
+            "proposedCents": 1624500001
+          },
+          {
+            "day": 40,
+            "historicalCents": null,
+            "baselineCents": 1854666668,
+            "proposedCents": 1752266669
+          },
+          {
+            "day": 59,
+            "historicalCents": null,
+            "baselineCents": 1797033334,
+            "proposedCents": 1694633335
+          },
+          {
+            "day": 60,
+            "historicalCents": null,
+            "baselineCents": 1794000000,
+            "proposedCents": 1691600001
+          },
+          {
+            "day": 69,
+            "historicalCents": null,
+            "baselineCents": 1766700000,
+            "proposedCents": 1664300001
+          },
+          {
+            "day": 70,
+            "historicalCents": null,
+            "baselineCents": 1945666669,
+            "proposedCents": 1792066669
+          },
+          {
+            "day": 89,
+            "historicalCents": null,
+            "baselineCents": 1888033336,
+            "proposedCents": 1734433336
+          },
+          {
+            "day": 90,
+            "historicalCents": null,
+            "baselineCents": 1885000000,
+            "proposedCents": 1731400000
+          }
+        ],
+        "ageBuckets": [
+          {
+            "label": "0–90 days",
+            "valueCents": 559000000,
+            "review": false
+          },
+          {
+            "label": "91–180 days",
+            "valueCents": 331500000,
+            "review": false
+          },
+          {
+            "label": "181–365 days",
+            "valueCents": 273000000,
+            "review": false
+          },
+          {
+            "label": "366–1,095 days",
+            "valueCents": 234000000,
+            "review": true
+          },
+          {
+            "label": "1,096–1,825 days",
+            "valueCents": 113750000,
+            "review": true
+          },
+          {
+            "label": "Over 1,825 days",
+            "valueCents": 55250000,
+            "review": true
+          },
+          {
+            "label": "Age unknown",
+            "valueCents": 45500000,
+            "review": true
+          }
+        ]
+      }
+    }
+  ],
+  "formulas": {
+    "gross": "proposedQuantity * unitPriceCents; priceUnit = 1",
+    "net": "gross - incremental costs for purchase avoidance or recovery; unknown costs yield null; stock valuation has no net benefit",
+    "closing": "opening + gross modeled receipts - consumption - avoided receipts",
+    "quantityInputs": "Finite quantities floor to whole units and clamp to 0..original proposed quantity; nonfinite quantities resolve to zero",
+    "selection": "null selects all curated feasible linked purchase cases; explicit array selects eligible matching zone IDs once; invalid, blocked, finished and out-of-zone IDs do not reduce receipts",
+    "nonOverlap": "One purchase event per eligible material; selected IDs and their economic event keys are deduplicated",
+    "money": "All scenario and financial arithmetic uses safe integer USD cents; transfers alone do not reduce network stock"
+  },
+  "spendSemantics": {
+    "grain": "Reporting-period inventory-related spending, not cumulative balances, cash payments or inventory book value",
+    "days": [
+      -90,
+      -61,
+      -31,
+      0,
+      30,
+      60,
+      90
+    ],
+    "actualCents": "Authored past-period spending at days <= 0; null in future",
+    "budgetCents": "Authored period budget at every point; future three periods reconcile to normal 90-day receipts",
+    "projectedCents": "Future modeled purchase receipts minus linked purchase avoidance plus incremental costs of selected linked purchase actions; null for historical points or unknown applicable costs",
+    "costTreatment": "Entered costs are whole-action incremental costs, not automatically scaled with quantity; zero quantity applies no action cost. Recovery proceeds and internal-stock valuation are excluded.",
+    "currency": "USD",
+    "scenarioInvariant": "Past actuals and budgets do not change when actions or designs change"
+  },
+  "categorySignals": [
+    {
+      "zone": "EU",
+      "spares": {
+        "title": "Where spare parts are ageing",
+        "subtitle": "Current stock value by age; no age forecast applied",
+        "unit": "USD m",
+        "points": [
+          {
+            "label": "0–90 days",
+            "actual": 1.1,
+            "forecast": 1.1
+          },
+          {
+            "label": "91–180 days",
+            "actual": 0.9,
+            "forecast": 0.9
+          },
+          {
+            "label": "181–365 days",
+            "actual": 1.7,
+            "forecast": 1.7
+          },
+          {
+            "label": "366–1,095 days",
+            "actual": 2.3,
+            "forecast": 2.3
+          },
+          {
+            "label": "1,096–1,825 days",
+            "actual": 1.4,
+            "forecast": 1.4
+          },
+          {
+            "label": "Over 1,825 days",
+            "actual": 0.7,
+            "forecast": 0.7
+          },
+          {
+            "label": "Age unknown",
+            "actual": 0.3,
+            "forecast": 0.3
+          }
+        ],
+        "keyMessage": "Start with older unallocated parts. Protected maintenance stock stays in place.",
+        "forecastMeaning": "Mirrors exact current age cohorts from the category snapshot; no future-age forecast."
+      },
+      "raw": {
+        "title": "Consumption and the next 90 days",
+        "subtitle": "Apr–Sep consumption and historical plan; Oct–Dec forecast at the representative raw-material book cost",
+        "unit": "tonnes",
+        "points": [
+          {
+            "label": "Apr",
+            "actual": 170,
+            "forecast": 175
+          },
+          {
+            "label": "May",
+            "actual": 180,
+            "forecast": 180
+          },
+          {
+            "label": "Jun",
+            "actual": 175,
+            "forecast": 185
+          },
+          {
+            "label": "Jul",
+            "actual": 260,
+            "forecast": 185
+          },
+          {
+            "label": "Aug",
+            "actual": 180,
+            "forecast": 190
+          },
+          {
+            "label": "Sep",
+            "actual": 185,
+            "forecast": 195
+          }
+        ],
+        "keyMessage": "July consumption exceeded plan. Compare the next receipt with the October–December forecast.",
+        "forecastMeaning": "Historical monthly plan is separate from October–December forward consumption. Future tonnes reconcile to category quarterly consumption at representative raw-material book cost.",
+        "outlook": [
+          {
+            "label": "Oct",
+            "forecast": 195
+          },
+          {
+            "label": "Nov",
+            "forecast": 200
+          },
+          {
+            "label": "Dec",
+            "forecast": 205
+          }
+        ],
+        "outlookAssumption": {
+          "evidenceClass": "WORKING_ASSUMPTION",
+          "source": "Hand-authored demonstration fixtures: src/lib/data.ts:getCategorySignals(raw)",
+          "provenance": "Fictional monthly shape; no corporate records or trained model.",
+          "period": "October–December 2026",
+          "unit": "tonnes",
+          "method": "Quarterly consumption cents divided by sampled raw-material weighted book cents per kg, divided by 1000; monthly weights 195:200:205, rounded to 0.01 tonne. Historical actual and plan use the same representative cost.",
+          "comparison": "Three future months only; history is not included in the forecast total.",
+          "financialEffect": "Context quantities scale to existing category consumption; no balance, financial benefit or material record changes."
+        }
+      },
+      "packaging": {
+        "title": "Stock against production needs",
+        "subtitle": "Selected material requirements at book value; not total quarterly category use",
+        "unit": "USD k",
+        "points": [
+          {
+            "label": "330 ml bottles",
+            "actual": 600,
+            "forecast": 600
+          },
+          {
+            "label": "24-pack cartons",
+            "actual": 300,
+            "forecast": 300
+          },
+          {
+            "label": "26 mm crowns",
+            "actual": 400,
+            "forecast": 400
+          },
+          {
+            "label": "Old labels",
+            "actual": 18,
+            "forecast": 0
+          },
+          {
+            "label": "Shipping pallets",
+            "actual": 32,
+            "forecast": 0
+          }
+        ],
+        "keyMessage": "Check bottle, closure and artwork compatibility before moving stock between lines.",
+        "actualMeaning": "Unprotected available quantity allocated at book unit value",
+        "forecastMeaning": "Selected case requirements at book unit cost, separate from the quarterly category consumption ledger; protected stock excluded."
+      },
+      "finished": {
+        "title": "Sales and receiving demand",
+        "subtitle": "Recent 90-day sales and next 90-day demand; forecast reconciles at representative finished-goods book cost",
+        "unit": "cases",
+        "points": [
+          {
+            "label": "Cedar Plant",
+            "actual": 6692,
+            "forecast": 7339
+          },
+          {
+            "label": "Harbor Plant",
+            "actual": 9066,
+            "forecast": 8419
+          },
+          {
+            "label": "Linden Plant",
+            "actual": 5828,
+            "forecast": 7771
+          }
+        ],
+        "keyMessage": "Match receiving demand and remaining product life before reallocating finished goods.",
+        "actualMeaning": "Last 90-day sales by location",
+        "forecastMeaning": "Next-quarter category consumption at weighted book cost of non-recovery finished-goods case samples, rounded to cases and allocated by location. Sales price/recovery quotes are not used."
+      }
+    },
+    {
+      "zone": "SA",
+      "spares": {
+        "title": "Where spare parts are ageing",
+        "subtitle": "Current stock value by age; no age forecast applied",
+        "unit": "USD m",
+        "points": [
+          {
+            "label": "0–90 days",
+            "actual": 0.715,
+            "forecast": 0.715
+          },
+          {
+            "label": "91–180 days",
+            "actual": 0.585,
+            "forecast": 0.585
+          },
+          {
+            "label": "181–365 days",
+            "actual": 1.105,
+            "forecast": 1.105
+          },
+          {
+            "label": "366–1,095 days",
+            "actual": 1.495,
+            "forecast": 1.495
+          },
+          {
+            "label": "1,096–1,825 days",
+            "actual": 0.91,
+            "forecast": 0.91
+          },
+          {
+            "label": "Over 1,825 days",
+            "actual": 0.455,
+            "forecast": 0.455
+          },
+          {
+            "label": "Age unknown",
+            "actual": 0.195,
+            "forecast": 0.195
+          }
+        ],
+        "keyMessage": "Start with older unallocated parts. Protected maintenance stock stays in place.",
+        "forecastMeaning": "Mirrors exact current age cohorts from the category snapshot; no future-age forecast."
+      },
+      "raw": {
+        "title": "Consumption and the next 90 days",
+        "subtitle": "Apr–Sep consumption and historical plan; Oct–Dec forecast at the representative raw-material book cost",
+        "unit": "tonnes",
+        "points": [
+          {
+            "label": "Apr",
+            "actual": 138.13,
+            "forecast": 142.19
+          },
+          {
+            "label": "May",
+            "actual": 146.25,
+            "forecast": 146.25
+          },
+          {
+            "label": "Jun",
+            "actual": 142.19,
+            "forecast": 150.31
+          },
+          {
+            "label": "Jul",
+            "actual": 211.25,
+            "forecast": 150.31
+          },
+          {
+            "label": "Aug",
+            "actual": 146.25,
+            "forecast": 154.38
+          },
+          {
+            "label": "Sep",
+            "actual": 150.31,
+            "forecast": 158.44
+          }
+        ],
+        "keyMessage": "July consumption exceeded plan. Compare the next receipt with the October–December forecast.",
+        "forecastMeaning": "Historical monthly plan is separate from October–December forward consumption. Future tonnes reconcile to category quarterly consumption at representative raw-material book cost.",
+        "outlook": [
+          {
+            "label": "Oct",
+            "forecast": 158.44
+          },
+          {
+            "label": "Nov",
+            "forecast": 162.5
+          },
+          {
+            "label": "Dec",
+            "forecast": 166.56
+          }
+        ],
+        "outlookAssumption": {
+          "evidenceClass": "WORKING_ASSUMPTION",
+          "source": "Hand-authored demonstration fixtures: src/lib/data.ts:getCategorySignals(raw)",
+          "provenance": "Fictional monthly shape; no corporate records or trained model.",
+          "period": "October–December 2026",
+          "unit": "tonnes",
+          "method": "Quarterly consumption cents divided by sampled raw-material weighted book cents per kg, divided by 1000; monthly weights 195:200:205, rounded to 0.01 tonne. Historical actual and plan use the same representative cost.",
+          "comparison": "Three future months only; history is not included in the forecast total.",
+          "financialEffect": "Context quantities scale to existing category consumption; no balance, financial benefit or material record changes."
+        }
+      },
+      "packaging": {
+        "title": "Stock against production needs",
+        "subtitle": "Selected material requirements at book value; not total quarterly category use",
+        "unit": "USD k",
+        "points": [
+          {
+            "label": "330 ml bottles",
+            "actual": 384,
+            "forecast": 384
+          },
+          {
+            "label": "24-pack cartons",
+            "actual": 192,
+            "forecast": 192
+          },
+          {
+            "label": "26 mm crowns",
+            "actual": 256,
+            "forecast": 256
+          },
+          {
+            "label": "Old labels",
+            "actual": 11.52,
+            "forecast": 0
+          },
+          {
+            "label": "Shipping pallets",
+            "actual": 20.48,
+            "forecast": 0
+          }
+        ],
+        "keyMessage": "Check bottle, closure and artwork compatibility before moving stock between lines.",
+        "actualMeaning": "Unprotected available quantity allocated at book unit value",
+        "forecastMeaning": "Selected case requirements at book unit cost, separate from the quarterly category consumption ledger; protected stock excluded."
+      },
+      "finished": {
+        "title": "Sales and receiving demand",
+        "subtitle": "Recent 90-day sales and next 90-day demand; forecast reconciles at representative finished-goods book cost",
+        "unit": "cases",
+        "points": [
+          {
+            "label": "Fynbos Plant",
+            "actual": 5437,
+            "forecast": 5963
+          },
+          {
+            "label": "Karoo Plant",
+            "actual": 7367,
+            "forecast": 6840
+          },
+          {
+            "label": "Kestrel Plant",
+            "actual": 4736,
+            "forecast": 6315
+          }
+        ],
+        "keyMessage": "Match receiving demand and remaining product life before reallocating finished goods.",
+        "actualMeaning": "Last 90-day sales by location",
+        "forecastMeaning": "Next-quarter category consumption at weighted book cost of non-recovery finished-goods case samples, rounded to cases and allocated by location. Sales price/recovery quotes are not used."
+      }
+    }
+  ],
+  "financialClaims": [
+    {
+      "zone": "EU",
+      "caseId": "motor-15kw",
+      "claimId": "CLAIM-EU-SP-4101",
+      "source": "src/lib/data.ts:EU:motor-15kw",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "motor",
+      "proposedQuantity": 20,
+      "unitPriceCents": 600000,
+      "measure": "Purchase avoidance",
+      "grossCents": 12000000,
+      "costsCents": 650000,
+      "netCents": 11350000,
+      "nonOverlapGroup": "EU:PURCHASE:motor-15kw",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "EU",
+      "caseId": "bearing-set",
+      "claimId": "CLAIM-EU-SP-4102",
+      "source": "src/lib/data.ts:EU:bearing-set",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "set",
+      "proposedQuantity": 40,
+      "unitPriceCents": 200000,
+      "measure": "Purchase avoidance",
+      "grossCents": 8000000,
+      "costsCents": 200000,
+      "netCents": 7800000,
+      "nonOverlapGroup": "EU:PURCHASE:bearing-set",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "EU",
+      "caseId": "pilsner-malt",
+      "claimId": "CLAIM-EU-RM-2101",
+      "source": "src/lib/data.ts:EU:pilsner-malt",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "kg",
+      "proposedQuantity": 300000,
+      "unitPriceCents": 200,
+      "measure": "Purchase avoidance",
+      "grossCents": 60000000,
+      "costsCents": 2400000,
+      "netCents": 57600000,
+      "nonOverlapGroup": "EU:PURCHASE:pilsner-malt",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "EU",
+      "caseId": "maize-grits",
+      "claimId": "CLAIM-EU-RM-2102",
+      "source": "src/lib/data.ts:EU:maize-grits",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "kg",
+      "proposedQuantity": 150000,
+      "unitPriceCents": 200,
+      "measure": "Purchase avoidance",
+      "grossCents": 30000000,
+      "costsCents": 1200000,
+      "netCents": 28800000,
+      "nonOverlapGroup": "EU:PURCHASE:maize-grits",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "EU",
+      "caseId": "amber-bottle",
+      "claimId": "CLAIM-EU-PK-3101",
+      "source": "src/lib/data.ts:EU:amber-bottle",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "bottle",
+      "proposedQuantity": 1200000,
+      "unitPriceCents": 50,
+      "measure": "Purchase avoidance",
+      "grossCents": 60000000,
+      "costsCents": 3100000,
+      "netCents": 56900000,
+      "nonOverlapGroup": "EU:PURCHASE:amber-bottle",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "EU",
+      "caseId": "printed-carton",
+      "claimId": "CLAIM-EU-PK-3102",
+      "source": "src/lib/data.ts:EU:printed-carton",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "carton",
+      "proposedQuantity": 300000,
+      "unitPriceCents": 100,
+      "measure": "Purchase avoidance",
+      "grossCents": 30000000,
+      "costsCents": 900000,
+      "netCents": 29100000,
+      "nonOverlapGroup": "EU:PURCHASE:printed-carton",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "EU",
+      "caseId": "gold-crown",
+      "claimId": "CLAIM-EU-PK-3103",
+      "source": "src/lib/data.ts:EU:gold-crown",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "crown",
+      "proposedQuantity": 2000000,
+      "unitPriceCents": 20,
+      "measure": "Purchase avoidance",
+      "grossCents": 40000000,
+      "costsCents": 1800000,
+      "netCents": 38200000,
+      "nonOverlapGroup": "EU:PURCHASE:gold-crown",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "EU",
+      "caseId": "lager-cases",
+      "claimId": "CLAIM-EU-FG-5101",
+      "source": "src/lib/data.ts:EU:lager-cases",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "case",
+      "proposedQuantity": 8000,
+      "unitPriceCents": 2500,
+      "measure": "Stock to redeploy",
+      "grossCents": 20000000,
+      "costsCents": 1400000,
+      "netCents": null,
+      "nonOverlapGroup": "EU:STOCK:lager-cases",
+      "valueStage": "NEEDS_EVIDENCE",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Stock valuation per unit",
+      "permittedWording": "Protected stock; no permitted action or benefit."
+    },
+    {
+      "zone": "EU",
+      "caseId": "recovery-lot",
+      "claimId": "CLAIM-EU-FG-5102",
+      "source": "src/lib/data.ts:EU:recovery-lot",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "case",
+      "proposedQuantity": 12000,
+      "unitPriceCents": 350,
+      "measure": "Recovery estimate",
+      "grossCents": 4200000,
+      "costsCents": 600000,
+      "netCents": 3600000,
+      "nonOverlapGroup": "EU:STOCK:recovery-lot",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Indicative recovery proceeds per unit",
+      "permittedWording": "Estimated recovery; separate from inventory book value and purchase avoidance."
+    },
+    {
+      "zone": "EU",
+      "caseId": "seal-kit",
+      "claimId": "CLAIM-EU-SP-4103",
+      "source": "src/lib/data.ts:EU:seal-kit",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "kit",
+      "proposedQuantity": 30,
+      "unitPriceCents": 45000,
+      "measure": "Stock to redeploy",
+      "grossCents": 1350000,
+      "costsCents": 140000,
+      "netCents": null,
+      "nonOverlapGroup": "EU:STOCK:seal-kit",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Stock valuation per unit",
+      "permittedWording": "Stock proposed for movement; no financial benefit implied."
+    },
+    {
+      "zone": "EU",
+      "caseId": "obsolete-labels",
+      "claimId": "CLAIM-EU-PK-3104",
+      "source": "src/lib/data.ts:EU:obsolete-labels",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "label",
+      "proposedQuantity": 90000,
+      "unitPriceCents": 8,
+      "measure": "Recovery estimate",
+      "grossCents": 720000,
+      "costsCents": 25000,
+      "netCents": 695000,
+      "nonOverlapGroup": "EU:STOCK:obsolete-labels",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Indicative recovery proceeds per unit",
+      "permittedWording": "Estimated recovery; separate from inventory book value and purchase avoidance."
+    },
+    {
+      "zone": "EU",
+      "caseId": "pallet-return",
+      "claimId": "CLAIM-EU-PK-3105",
+      "source": "src/lib/data.ts:EU:pallet-return",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "pallet",
+      "proposedQuantity": 4000,
+      "unitPriceCents": 500,
+      "measure": "Recovery estimate",
+      "grossCents": 2000000,
+      "costsCents": 160000,
+      "netCents": 1840000,
+      "nonOverlapGroup": "EU:STOCK:pallet-return",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Indicative recovery proceeds per unit",
+      "permittedWording": "Estimated recovery; separate from inventory book value and purchase avoidance."
+    },
+    {
+      "zone": "EU",
+      "caseId": "repairable-pumps",
+      "claimId": "CLAIM-EU-SP-4104",
+      "source": "src/lib/data.ts:EU:repairable-pumps",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "pump",
+      "proposedQuantity": 5,
+      "unitPriceCents": 90000,
+      "measure": "Recovery estimate",
+      "grossCents": 450000,
+      "costsCents": null,
+      "netCents": null,
+      "nonOverlapGroup": "EU:STOCK:repairable-pumps",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Indicative recovery proceeds per unit",
+      "permittedWording": "Estimated recovery; separate from inventory book value and purchase avoidance."
+    },
+    {
+      "zone": "EU",
+      "caseId": "seasonal-cases",
+      "claimId": "CLAIM-EU-FG-5103",
+      "source": "src/lib/data.ts:EU:seasonal-cases",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "case",
+      "proposedQuantity": 8000,
+      "unitPriceCents": 2400,
+      "measure": "Stock to redeploy",
+      "grossCents": 19200000,
+      "costsCents": 950000,
+      "netCents": null,
+      "nonOverlapGroup": "EU:STOCK:seasonal-cases",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Stock valuation per unit",
+      "permittedWording": "Stock proposed for movement; no financial benefit implied."
+    },
+    {
+      "zone": "EU",
+      "caseId": "export-lager",
+      "claimId": "CLAIM-EU-FG-5104",
+      "source": "src/lib/data.ts:EU:export-lager",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "case",
+      "proposedQuantity": 2000,
+      "unitPriceCents": 3000,
+      "measure": "Stock to redeploy",
+      "grossCents": 6000000,
+      "costsCents": 210000,
+      "netCents": null,
+      "nonOverlapGroup": "EU:STOCK:export-lager",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Stock valuation per unit",
+      "permittedWording": "Stock proposed for movement; no financial benefit implied."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-motor-15kw",
+      "claimId": "CLAIM-SA-SP-4101",
+      "source": "src/lib/data.ts:SA:sa-motor-15kw",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "motor",
+      "proposedQuantity": 16,
+      "unitPriceCents": 480000,
+      "measure": "Purchase avoidance",
+      "grossCents": 7680000,
+      "costsCents": 455000,
+      "netCents": 7225000,
+      "nonOverlapGroup": "SA:PURCHASE:sa-motor-15kw",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-bearing-set",
+      "claimId": "CLAIM-SA-SP-4102",
+      "source": "src/lib/data.ts:SA:sa-bearing-set",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "set",
+      "proposedQuantity": 32,
+      "unitPriceCents": 160000,
+      "measure": "Purchase avoidance",
+      "grossCents": 5120000,
+      "costsCents": 140000,
+      "netCents": 4980000,
+      "nonOverlapGroup": "SA:PURCHASE:sa-bearing-set",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-pilsner-malt",
+      "claimId": "CLAIM-SA-RM-2101",
+      "source": "src/lib/data.ts:SA:sa-pilsner-malt",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "kg",
+      "proposedQuantity": 240000,
+      "unitPriceCents": 160,
+      "measure": "Purchase avoidance",
+      "grossCents": 38400000,
+      "costsCents": 1680000,
+      "netCents": 36720000,
+      "nonOverlapGroup": "SA:PURCHASE:sa-pilsner-malt",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-maize-grits",
+      "claimId": "CLAIM-SA-RM-2102",
+      "source": "src/lib/data.ts:SA:sa-maize-grits",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "kg",
+      "proposedQuantity": 120000,
+      "unitPriceCents": 160,
+      "measure": "Purchase avoidance",
+      "grossCents": 19200000,
+      "costsCents": 840000,
+      "netCents": 18360000,
+      "nonOverlapGroup": "SA:PURCHASE:sa-maize-grits",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-amber-bottle",
+      "claimId": "CLAIM-SA-PK-3101",
+      "source": "src/lib/data.ts:SA:sa-amber-bottle",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "bottle",
+      "proposedQuantity": 960000,
+      "unitPriceCents": 40,
+      "measure": "Purchase avoidance",
+      "grossCents": 38400000,
+      "costsCents": 2170000,
+      "netCents": 36230000,
+      "nonOverlapGroup": "SA:PURCHASE:sa-amber-bottle",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-printed-carton",
+      "claimId": "CLAIM-SA-PK-3102",
+      "source": "src/lib/data.ts:SA:sa-printed-carton",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "carton",
+      "proposedQuantity": 240000,
+      "unitPriceCents": 80,
+      "measure": "Purchase avoidance",
+      "grossCents": 19200000,
+      "costsCents": 630000,
+      "netCents": 18570000,
+      "nonOverlapGroup": "SA:PURCHASE:sa-printed-carton",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-gold-crown",
+      "claimId": "CLAIM-SA-PK-3103",
+      "source": "src/lib/data.ts:SA:sa-gold-crown",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "crown",
+      "proposedQuantity": 1600000,
+      "unitPriceCents": 16,
+      "measure": "Purchase avoidance",
+      "grossCents": 25600000,
+      "costsCents": 1260000,
+      "netCents": 24340000,
+      "nonOverlapGroup": "SA:PURCHASE:sa-gold-crown",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": true,
+      "priceBasis": "External purchase price per unit",
+      "permittedWording": "Estimated purchase avoidance, subject to review."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-lager-cases",
+      "claimId": "CLAIM-SA-FG-5101",
+      "source": "src/lib/data.ts:SA:sa-lager-cases",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "case",
+      "proposedQuantity": 6400,
+      "unitPriceCents": 2000,
+      "measure": "Stock to redeploy",
+      "grossCents": 12800000,
+      "costsCents": 980000,
+      "netCents": null,
+      "nonOverlapGroup": "SA:STOCK:sa-lager-cases",
+      "valueStage": "NEEDS_EVIDENCE",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Stock valuation per unit",
+      "permittedWording": "Protected stock; no permitted action or benefit."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-recovery-lot",
+      "claimId": "CLAIM-SA-FG-5102",
+      "source": "src/lib/data.ts:SA:sa-recovery-lot",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "case",
+      "proposedQuantity": 9600,
+      "unitPriceCents": 280,
+      "measure": "Recovery estimate",
+      "grossCents": 2688000,
+      "costsCents": 420000,
+      "netCents": 2268000,
+      "nonOverlapGroup": "SA:STOCK:sa-recovery-lot",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Indicative recovery proceeds per unit",
+      "permittedWording": "Estimated recovery; separate from inventory book value and purchase avoidance."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-seal-kit",
+      "claimId": "CLAIM-SA-SP-4103",
+      "source": "src/lib/data.ts:SA:sa-seal-kit",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "kit",
+      "proposedQuantity": 24,
+      "unitPriceCents": 36000,
+      "measure": "Stock to redeploy",
+      "grossCents": 864000,
+      "costsCents": 98000,
+      "netCents": null,
+      "nonOverlapGroup": "SA:STOCK:sa-seal-kit",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Stock valuation per unit",
+      "permittedWording": "Stock proposed for movement; no financial benefit implied."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-obsolete-labels",
+      "claimId": "CLAIM-SA-PK-3104",
+      "source": "src/lib/data.ts:SA:sa-obsolete-labels",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "label",
+      "proposedQuantity": 72000,
+      "unitPriceCents": 6,
+      "measure": "Recovery estimate",
+      "grossCents": 432000,
+      "costsCents": 17500,
+      "netCents": 414500,
+      "nonOverlapGroup": "SA:STOCK:sa-obsolete-labels",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Indicative recovery proceeds per unit",
+      "permittedWording": "Estimated recovery; separate from inventory book value and purchase avoidance."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-pallet-return",
+      "claimId": "CLAIM-SA-PK-3105",
+      "source": "src/lib/data.ts:SA:sa-pallet-return",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "pallet",
+      "proposedQuantity": 3200,
+      "unitPriceCents": 400,
+      "measure": "Recovery estimate",
+      "grossCents": 1280000,
+      "costsCents": 112000,
+      "netCents": 1168000,
+      "nonOverlapGroup": "SA:STOCK:sa-pallet-return",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Indicative recovery proceeds per unit",
+      "permittedWording": "Estimated recovery; separate from inventory book value and purchase avoidance."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-repairable-pumps",
+      "claimId": "CLAIM-SA-SP-4104",
+      "source": "src/lib/data.ts:SA:sa-repairable-pumps",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "pump",
+      "proposedQuantity": 4,
+      "unitPriceCents": 72000,
+      "measure": "Recovery estimate",
+      "grossCents": 288000,
+      "costsCents": null,
+      "netCents": null,
+      "nonOverlapGroup": "SA:STOCK:sa-repairable-pumps",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Indicative recovery proceeds per unit",
+      "permittedWording": "Estimated recovery; separate from inventory book value and purchase avoidance."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-seasonal-cases",
+      "claimId": "CLAIM-SA-FG-5103",
+      "source": "src/lib/data.ts:SA:sa-seasonal-cases",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "case",
+      "proposedQuantity": 6400,
+      "unitPriceCents": 1920,
+      "measure": "Stock to redeploy",
+      "grossCents": 12288000,
+      "costsCents": 665000,
+      "netCents": null,
+      "nonOverlapGroup": "SA:STOCK:sa-seasonal-cases",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Stock valuation per unit",
+      "permittedWording": "Stock proposed for movement; no financial benefit implied."
+    },
+    {
+      "zone": "SA",
+      "caseId": "sa-export-lager",
+      "claimId": "CLAIM-SA-FG-5104",
+      "source": "src/lib/data.ts:SA:sa-export-lager",
+      "evidenceClass": "DERIVED_CALCULATION",
+      "inputsClass": "WORKING_ASSUMPTION",
+      "realOrSynthetic": "SYNTHETIC",
+      "currency": "USD",
+      "priceUnit": 1,
+      "quantityUnit": "case",
+      "proposedQuantity": 1600,
+      "unitPriceCents": 2400,
+      "measure": "Stock to redeploy",
+      "grossCents": 3840000,
+      "costsCents": 147000,
+      "netCents": null,
+      "nonOverlapGroup": "SA:STOCK:sa-export-lager",
+      "valueStage": "ESTIMATED",
+      "financeRecognition": "UNAVAILABLE",
+      "scenarioEligible": false,
+      "priceBasis": "Stock valuation per unit",
+      "permittedWording": "Stock proposed for movement; no financial benefit implied."
+    }
+  ],
+  "categoryFields": {
+    "protectedQuantity": "Explicit authored source stock held for local needs or dispatch; excluded from available stock",
+    "remainingLifeDays": "Explicit authored remaining finished-product life, not inferred from ageDays",
+    "formatCompatibility": "Authored packaging format compatibility statement",
+    "procurementException": "Authored raw-material procurement context"
+  },
+  "caveats": [
+    "All quantities, prices, plants, forecasts, budgets and compatibility details are fictional.",
+    "Each zone has its own baseline; EU and SA are never added into one portfolio.",
+    "Fifteen selected cases per zone are a sample, not a stock ledger equal to category balances.",
+    "Age cohorts are an independent current-stock snapshot, not inferred from the 90-day inventory line.",
+    "Ready means ready for review, not approved or executed.",
+    "A local simulation cannot make any value Finance-validated or captured.",
+    "Projected spending includes action costs but projected inventory receipts exclude those costs."
+  ],
+  "retention": {
+    "location": "Fictional examples are in the repository. Each browser tab keeps its workflow progress in session storage.",
+    "deletionDate": null,
+    "deletionOwner": "Visitors can clear the browser's site data to remove their demo progress."
+  },
+  "stockHistory": {
+    "source": "src/lib/inventory-history.ts",
+    "sourceId": "STUDIO-HISTORY-2026-09-24",
+    "classification": "SYNTHETIC",
+    "period": "October 2025 to 24 September 2026",
+    "balanceRule": "Opening + receipts + transfers in - transfers out - consumption - write-offs = closing",
+    "association": "March surplus precedes April/May write-offs in this authored example; association is not proof of causation. September is a future risk signal with no assumed future write-off.",
+    "expectedRange": "Illustrative planning guide, not approved policy.",
+    "rawReconciliation": "April to September consumption equals displayed actual tonnes multiplied by representative book cost. Annual use reconciles to four forward quarters."
+  },
+  "forecastSimulation": {
+    "source": "src/lib/intervention-simulation.ts",
+    "classification": "SYNTHETIC",
+    "period": "90 illustrative days after the September anchor",
+    "mode": "USER_STARTED_LOCAL_PLAYBACK",
+    "firstReceipt": "Already received in both paths and never reversed",
+    "interventions": "Sample review on day18; decisions on days25/55 alter unreceived receipts on days40/70 only",
+    "finishedGoods": "Production planning adjustments; no purchase cancellation",
+    "valueBoundary": "Stock difference only. Not added to material-case savings, recovery, Finance validation or recognized benefit",
+    "aggregation": "All categories exactly sum the individual schedules and daily balances",
+    "target": "Observed 12-month median, clamped to reference range, only where available unreceived supply permits"
+  }
+}

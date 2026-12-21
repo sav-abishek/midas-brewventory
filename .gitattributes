@@ -1,0 +1,4 @@
+* text=auto
+/src/lib/data.ts text eol=lf
+/src/lib/inventory-history.ts text eol=lf
+/src/lib/intervention-simulation.ts text eol=lf
